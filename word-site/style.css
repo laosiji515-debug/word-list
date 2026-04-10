@@ -1,0 +1,4 @@
+body{font-family: Arial;padding:20px;background:#f7f7f7;}
+.container{max-width:600px;margin:0 auto;background:white;padding:20px;border-radius:10px;}
+.word{padding:10px;border-bottom:1px solid #eee;}
+button{margin-left:10px;background:#4285f4;color:white;border:none;padding:5px 10px;border-radius:5px;cursor:pointer;}

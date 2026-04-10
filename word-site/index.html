@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <title>我的单词本</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <h1>英语单词列表</h1>
+    <div class="word-list">
+      <div class="word">
+        <strong>hello</strong> /həˈləʊ/ 你好
+        <button onclick="addWord('hello','你好')">加入生词本</button>
+      </div>
+      <div class="word">
+        <strong>world</strong> /wɜːld/ 世界
+        <button onclick="addWord('world','世界')">加入生词本</button>
+      </div>
+    </div>
+
+    <h2>我的生词本</h2>
+    <div id="myWords"></div>
+  </div>
+
+  <script>
+    function addWord(word, mean){
+      let list = JSON.parse(localStorage.getItem('words') || '[]')
+      if(!list.some(item=>item.word==word)){
+        list.push({word,mean})
+        localStorage.setItem('words', JSON.stringify(list))
+        showWords()
+      }
+    }
+
+    function showWords(){
+      let list = JSON.parse(localStorage.getItem('words') || '[]')
+      let html = ''
+      list.forEach(item=>{
+        html += `<div>${item.word} — ${item.mean}</div>`
+      })
+      document.getElementById('myWords').innerHTML = html
+    }
+
+    showWords()
+  </script>
+</body>
+</html>
